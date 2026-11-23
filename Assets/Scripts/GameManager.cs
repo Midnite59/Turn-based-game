@@ -22,11 +22,16 @@ public class GameManager : MonoBehaviour
     public AnimationCurve transCurve;
     public float transitionSeconds = 1;
 
+    [SerializeField]
+    private EncountersOhNo _currentEncounter;
+    public EncountersOhNo currentEncounter { get { return _currentEncounter; } private set { _currentEncounter = value; } }
+
     public Camera hiddenCam;
     private RenderTexture hiddenRTexture;
 
     public PermData data;
 
+    Coroutine battleRoutine;
 
     private void Awake()
     {
@@ -40,15 +45,15 @@ public class GameManager : MonoBehaviour
         } 
         else
         {
-            Debug.Log("Unity found you! You faker! Faker? I think you are the fake game manager around here. (Destroying object) (" + gameObject.GetHashCode() + ")");
+            Debug.Log("Unity found you! You faker! Faker? I think you are the fake game manager around here. (Destroying " + gameObject.GetHashCode() + ")");
             Destroy(gameObject);
         }
-        Scene battleScene = SceneManager.GetSceneByName("BattleScene");
+        //Scene battleScene = SceneManager.GetSceneByName("BattleScene");
 
         Debug.Log(JsonUtility.ToJson(data));
 
-        SceneManager.sceneLoaded += (scene, mode) => { if (scene.name == battleScene.name) { Overworld.SetActive(false); loaded = true; } };
-        SceneManager.sceneUnloaded += (scene) => { if (scene.name == battleScene.name) { Overworld.SetActive(true); loaded = true; } };
+        SceneManager.sceneLoaded += (scene, mode) => { if (scene.name == "BattleScene") { Overworld.SetActive(false); loaded = true; Debug.Log("I am the one who loads"); } };
+        SceneManager.sceneUnloaded += (scene) => { if (scene.name == "BattleScene") { Overworld.SetActive(true); loaded = true; Debug.Log("I am the one who unloads"); } };
     }
 
 
@@ -78,11 +83,13 @@ public class GameManager : MonoBehaviour
 
     public void LoadBattleScene() 
     {
+        //SceneManager.sceneLoaded += (scene, mode) => { if (scene.name == "BattleScene") { Overworld.SetActive(false); loaded = true; Debug.Log("I am the one who loads"); } };
         SceneManager.LoadSceneAsync("BattleScene", LoadSceneMode.Additive);
     }
 
     public void UnloadBattleScene()
     {
+        //SceneManager.sceneUnloaded += (scene) => { if (scene.name == "BattleScene") { Overworld.SetActive(true); loaded = true; } };
         SceneManager.UnloadSceneAsync("BattleScene");
     }
 
@@ -94,11 +101,18 @@ public class GameManager : MonoBehaviour
     }
     public void StartBattle(EncountersOhNo encounter)
     {
-        StartCoroutine(BattleRoutine(encounter, false));
+        currentEncounter = encounter;
+        if (battleRoutine == null)
+        {
+            battleRoutine = StartCoroutine(BattleRoutine(encounter, false));
+        }
     }
     public void EndBattle(EncountersOhNo encounter)
     {
-        StartCoroutine(BattleRoutine(encounter, true));
+        if (battleRoutine == null)
+        {
+            battleRoutine = StartCoroutine(BattleRoutine(encounter, true));
+        }
     }
     private IEnumerator BattleRoutine(EncountersOhNo encounter, bool bEnd = false) 
     {
@@ -153,5 +167,12 @@ public class GameManager : MonoBehaviour
         transRTImage.material.SetFloat("_ColorProgress", 0);
         transRTImage.material.SetFloat("_AlphaProgress", 0);
         transRTCanvas.SetActive(false);
+        battleRoutine = null; // Goodbye
     }
+    /*
+    public static void SUPERCOOLFUNC(GameObject obj) 
+    {
+        Debug.Log("OOOOOOOOOOOOHHHHHHHHH YEAHHHHH");
+    }
+    */
 }

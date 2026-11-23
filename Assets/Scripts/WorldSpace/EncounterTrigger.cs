@@ -6,6 +6,7 @@ public class EncounterTrigger : MonoBehaviour
 {
     new Collider collider;
     EncountersOhNo encounter;
+    bool colided = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -20,8 +21,9 @@ public class EncounterTrigger : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<OverworldMovement>() != null) 
+        if (other.GetComponent<OverworldMovement>() != null && !colided) 
         {
+            colided = true;
             GameManager.instance.StartBattle(encounter);
         }
     }

@@ -43,6 +43,7 @@ public class GameLoop : MonoBehaviour
     private List<BattleEvent> battleEvents = new List<BattleEvent>();
 
     public bool battleResult;
+    public int itemResolverID;
 
     public static GameLoop instance;
 
@@ -124,12 +125,12 @@ public class GameLoop : MonoBehaviour
         for (int i = 0; i < allylist.Count(); i++) 
         {
             attrList[id] = allylist[i];
-            allyActorList.Add(new Actor(allylist[i].charname, allylist[i].stats, id++, allyhealths[i] * allylist[i].stats.Maxhp, allylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
+            allyActorList.Add(new Actor(allylist[i].charname, new CharStats(allylist[i].stats), id++, allyhealths[i] * allylist[i].stats.Maxhp, allylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
         }
         for (int i = 0; i < enemylist.Count(); i++)
         {
             attrList[id] = enemylist[i]; 
-            enemyActorList.Add(new Actor(enemylist[i].charname, enemylist[i].stats, id++, enemylist[i].stats.Maxhp, enemylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
+            enemyActorList.Add(new Actor(enemylist[i].charname, new CharStats(enemylist[i].stats), id++, enemylist[i].stats.Maxhp, enemylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
         }
        
 
@@ -143,6 +144,23 @@ public class GameLoop : MonoBehaviour
     public void StartBattle()
     {
         startBattleStart.Invoke(); //DISTURBING THE PEACE!!!
+        foreach (int id in gs.allies.Select(a => a.id).ToList()) 
+        {
+            itemResolverID = id;
+            foreach (var item in GameManager.instance.team.eqItems[id-1].items) 
+            {
+                item.constantPassive.Invoke();
+                //Debug.Log(item.name);
+            }
+        }
+        foreach (int id in gs.enemies.Select(a => a.id).ToList())
+        {
+            itemResolverID = id;
+            foreach (var item in GameManager.instance.currentEncounter.eqItems[id - 1 - gs.allies.Count].items)
+            {
+                item.constantPassive.Invoke();
+            }
+        }
         SetTurnOrder();
         BattleManager.batman.StartBatman(gs);
         StartTurn();
@@ -199,7 +217,7 @@ public class GameLoop : MonoBehaviour
         //BattleManager.batman.bui.skillBar.UpdateSP(gs.allyStancePoints);
         if (gs.currentActor.status.downed == true)
         {
-            gs = gs.WithActor(gs.currentActor.WithStatus(gs.currentActor.status.Recover()));
+            gs = gs.WithActor(gs.currentActor.WithStatus(gs.currentActor.status.RemoveStatus(ActorStatus.Flags.Downed)));
             BattleManager.batman.QueueEvent(new AnimationEvent(gs, ActorID, "Down", 0.5f, false));
             hasRecovered = true;
         }
@@ -241,13 +259,14 @@ public class GameLoop : MonoBehaviour
         currentTurn = 0;
         turnOrder.Clear();
         var actors = gs.actors;
-        var spdIDs = actors.Select(actor => new {id = actor.id, spd = actor.stats.spd * Helper.StageToMulti(actor.Mspd(gs))});
+        var spdIDs = actors.Select(actor => new {id = actor.id, spd = actor.GetSpd(gs) + (actor.status.goesFirst ? 10000 : 0)});
         while (spdIDs.Any(a => a.spd > 0)) 
         {
             var fastest = spdIDs.First(a => a.spd == spdIDs.Max(a => a.spd));
             turnOrder.Add(fastest.id);
-            fastest = new { id = fastest.id, spd = fastest.spd - 100 };
+            fastest = new { id = fastest.id, spd = fastest.spd - (fastest.spd >= 10000 ? 10100 : 100)};
             spdIDs = spdIDs.Select(a => a.id == fastest.id ? fastest: a);
+            Debug.Log(string.Join(", (67) ", spdIDs));
         }
         gs = gs.RegainSP();
 

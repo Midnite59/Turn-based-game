@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: Evil Norman
   stats:
     Maxhp: 70
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 8
+    tatk: 0
+    fatk: 0
     def: 8
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 85
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: d78670eacaa638f4ca41e44bc51fa7d4, type: 2}
   - {fileID: 11400000, guid: 2ecbc3107f680484991fa740cb36b94c, type: 2}

@@ -25,7 +25,7 @@ public class BActorInfo : MonoBehaviour
     public BuffIcon atkBuffIcon;
     public BuffIcon defBuffIcon;
     public BuffIcon spdBuffIcon;
-    //public Bufficon effBuffIcon
+    public BuffIcon effBuffIcon;
 
     // Timers
     float fastBarTimer;
@@ -67,6 +67,7 @@ public class BActorInfo : MonoBehaviour
         atkBuffIcon.StageToRGB(gsactor.Matk(gs));
         defBuffIcon.StageToRGB(gsactor.Mdef(gs));
         spdBuffIcon.StageToRGB(gsactor.Mspd(gs));
+        effBuffIcon.StageToRGB(gsactor.Meff(gs));
     }
 
     private IEnumerator FastBarFunctionDMG(float start)

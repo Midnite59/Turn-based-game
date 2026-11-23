@@ -8,6 +8,14 @@ public class TeamSetup : MonoBehaviour
 {
     public List<CharAttr> allies;
     public List<float> allyhealths; // Percentage
+    public List<Inventory> eqItems;
+
+    [System.Serializable]
+    public class Inventory 
+    {
+        public List<BattleItem> items;
+    }
+
     // Start is called before the first frame update
     void Awake()
     {

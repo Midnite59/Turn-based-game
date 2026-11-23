@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: Marlan
   stats:
     Maxhp: 130
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 15
+    tatk: 0
+    fatk: 0
     def: 15
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 90
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: eaf5a5f7cc4ee1248a65f0efbb82ded2, type: 2}
   - {fileID: 11400000, guid: 737dc9c562858d341bd40dfb34e624a0, type: 2}

@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: First Aid Norman
   stats:
     Maxhp: 65
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 9
+    tatk: 0
+    fatk: 0
     def: 9
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 75
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: cf2da90a237d3fa46a986cec74e29808, type: 2}
   - {fileID: 11400000, guid: 657d5a909d46f794598c07a940c794e7, type: 2}

@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: Norman But Slow
   stats:
     Maxhp: 100
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 11
+    tatk: 0
+    fatk: 0
     def: 9
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 79
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: eaf5a5f7cc4ee1248a65f0efbb82ded2, type: 2}
   - {fileID: 11400000, guid: 3b1ed87aada25e84ea47cb0ab44f330a, type: 2}

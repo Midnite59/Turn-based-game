@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using UnityEngine;
 using System.Linq;
+using static BattleLogic.ActorStatus;
 
 namespace BattleLogic
 {
@@ -20,27 +21,75 @@ namespace BattleLogic
     {
         // Health
         public float Maxhp = 100;
+        public float tMaxhp = 0;
+        public float fMaxhp = 0;
         // Attack
         public float atk = 15;
+        public float tatk = 0;
+        public float fatk = 0;
         // Defence
         public float def = 15;
+        public float tdef = 0;
+        public float fdef = 0;
         // Efficiency (Percent)
         public float eff = 1;
+        public float teff = 0;
+        public float feff = 0;
         // Speed
         public float spd = 10;
+        public float tspd = 0;
+        public float fspd = 0;
+        public CharStats(CharStats stats)
+        {
+            Maxhp = stats.Maxhp;
+            atk = stats.atk;
+            def = stats.def;
+            eff = stats.eff;
+            spd = stats.spd;
 
-        public CharStats(float Maxhp, float atk, float def, float eff, float spd)
+            tMaxhp = stats.tMaxhp;
+            fMaxhp = stats.fMaxhp;
+            tatk = stats.tatk;
+            fatk = stats.fatk;
+            tdef = stats.tdef;
+            fdef = stats.fdef;
+            teff = stats.teff;
+            feff = stats.feff;
+            tspd = stats.tspd;
+            fspd = stats.fspd;
+        }
+        public CharStats(float Maxhp, float atk, float def, float eff, float spd, float tMaxhp, float fMaxhp, float tatk, float fatk, float tdef, float fdef, float teff, float feff, float tspd, float fspd)
         {
             this.Maxhp = Maxhp;
             this.atk = atk;
             this.def = def;
             this.eff = eff;
             this.spd = spd;
+
+            this.tMaxhp = tMaxhp;
+            this.fMaxhp = fMaxhp;
+            this.tatk = tatk;
+            this.fatk = fatk;
+            this.tdef = tdef;
+            this.fdef = fdef;
+            this.teff = teff;
+            this.feff = feff;
+            this.tspd = tspd;
+            this.fspd = fspd;
         }
         public override string ToString()
         {
             return string.Format("Maxhp: {0}, atk: {1}, def: {2}, eff: {3}, spd: {4}", Maxhp, atk, def, eff, spd);
         }
+        public CharStats WithTrues(float tMaxhp, float tatk, float tdef, float teff, float tspd) 
+        {
+            return new CharStats(Maxhp, atk, def, eff, spd, tMaxhp, fMaxhp, tatk, fatk, tdef, fdef, teff, feff, tspd, fspd);
+        }
+        public CharStats WithFalses(float fMaxhp, float fatk, float fdef, float feff, float fspd)
+        {
+            return new CharStats(Maxhp, atk, def, eff, spd, tMaxhp, fMaxhp, tatk, fatk, tdef, fdef, teff, feff, tspd, fspd);
+        }
+
     }
 
     /*
@@ -54,36 +103,36 @@ namespace BattleLogic
 
     public class ActorStatus
     {
-        public bool downed = false;
-        public bool dead = false;
+        [Flags]
+        public enum Flags 
+        {
+            None = 0,
+            Downed = 1,
+            Dead = 1 << 1,
+            GoesFirst = 1 << 2
+        }
+        private Flags flags;
+        public bool downed { get {return (flags & Flags.Downed) != Flags.None; } }
+        public bool dead { get { return (flags & Flags.Dead) != Flags.None; } }
+        public bool goesFirst { get { return (flags & Flags.GoesFirst) != Flags.None; } }
         // Effects may go here but idk
         public ActorStatus()
         {
-            downed = false;
-            dead = false;
-        }
-        public ActorStatus(bool downed, bool dead)
-        {
-            this.downed = downed;
-            this.dead = dead;
+            flags = Flags.None;
         }
 
-        public ActorStatus Down() 
+        public ActorStatus(Flags flags)
         {
-            return new ActorStatus(true, dead);
+            this.flags = flags;
         }
 
-        public ActorStatus Recover()
+        public ActorStatus AddStatus(Flags flags) 
         {
-            return new ActorStatus(false, dead);
+            return new ActorStatus(this.flags | flags);
         }
-        public ActorStatus Die()
+        public ActorStatus RemoveStatus(Flags flags)
         {
-            return new ActorStatus(downed, true);
-        }
-        public ActorStatus UnDie()
-        {
-            return new ActorStatus(downed, false);
+            return new ActorStatus(this.flags &~ flags);
         }
 
     }
@@ -132,6 +181,9 @@ namespace BattleLogic
         public int Matk(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetAttack(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
         public int Mdef(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetDefense(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
         public int Mspd(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetSpeed(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
+
+        public int Meff(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetEfficiency(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
+
         public ImmutableList<Buff> buffs;
         public List<Buff> visibleBuffs;
         public Actor(string name, CharStats stats, int id, float hp, Stance stance, ActorStatus status, ImmutableList<Buff> buffs)
@@ -145,19 +197,35 @@ namespace BattleLogic
             this.buffs = buffs;
             this.visibleBuffs = buffs.ToList();
         }
+        public float GetAtk(GameState gs) 
+        {
+            return ((stats.atk + stats.fatk) * Helper.StageToMulti(Matk(gs))) + stats.tatk;
+        }
+        public float GetDef(GameState gs)
+        {
+            return ((stats.def + stats.fdef) * Helper.StageToMulti(Mdef(gs))) + stats.tdef;
+        }
+        public float GetSpd(GameState gs)
+        {
+            return ((stats.spd + stats.fspd) * Helper.StageToMulti(Mspd(gs))) + stats.tspd;
+        }
+        public float GetEff(GameState gs)
+        {
+            return ((stats.eff + stats.feff) * Helper.StageToMulti(Meff(gs))) + stats.teff;
+        }
 
         public Actor TakeDmg(float damage, BattleFlags flags)
         {
             ActorStatus newStatus = status;
             if ((flags & BattleFlags.CharDowned) == BattleFlags.CharDowned)
             {
-                newStatus = newStatus.Down();
+                newStatus = newStatus.AddStatus(Flags.Downed);
             }
             float newHP = hp - damage;
             if (newHP <= 0 && !status.dead) { 
                 Debug.Log(name + " is Dead!");
                 GameLoop.instance.EventStack(new BattleEvent(BattleEvent.Type.Dead, id));
-                newStatus = newStatus.Die();
+                newStatus = newStatus.AddStatus(Flags.Dead);
             }
             Debug.LogWarning(name + " took " + damage + " damage. HP left: " + newHP + ".");
             return new Actor(name, stats, id, newHP, stance, newStatus, buffs);  
@@ -171,12 +239,15 @@ namespace BattleLogic
             {
                 Debug.Log(name + " es eliveeeeee!!");
                 GameLoop.instance.EventStack(new BattleEvent(BattleEvent.Type.Res, id));
-                return new Actor(name, stats, id, newHP, stance, status.UnDie(), buffs);
+                return new Actor(name, stats, id, newHP, stance, status.RemoveStatus(Flags.Dead), buffs);
             }
             return new Actor(name, stats, id, newHP, stance, status, buffs);
         }
 
-
+        public Actor WithStats(CharStats stats)
+        {
+            return new Actor(name, stats, id, hp, stance, status, buffs);
+        }
 
         public Actor WithStatus(ActorStatus status) 
         {
@@ -314,13 +385,13 @@ namespace BattleLogic
         }
         public GameState WithAllies(ImmutableList<Actor> Mallies) 
         {
-            var newCurrentActor = Mallies.FirstOrDefault(a => a.id == currentActor.id) ?? currentActor;
+            var newCurrentActor = Mallies.FirstOrDefault(a => currentActor != null && a.id == currentActor.id) ?? currentActor;
             //newCurrentActor = newCurrentActor == null ? currentActor : newCurrentActor;
             return new GameState(Mallies, enemies, newCurrentActor, currentStance, allyStancePoints, enemyStancePoints, random);
         }
         public GameState WithEnemies(ImmutableList<Actor> Menemies)
         {
-            var newCurrentActor = Menemies.FirstOrDefault(a => a.id == currentActor.id) ?? currentActor;
+            var newCurrentActor = Menemies.FirstOrDefault(a => currentActor != null && a.id == currentActor.id) ?? currentActor;
             return new GameState(allies, Menemies, newCurrentActor, currentStance, allyStancePoints, enemyStancePoints, random);
         }
         public bool IsIDAlly(int  id)
@@ -384,8 +455,8 @@ namespace BattleLogic
 
         public GameState RegainSP()
         {
-            float enemySP = enemies.Aggregate(enemyStancePoints, (sp, actor) => sp + actor.stats.eff >= 6 ? sp : sp + actor.stats.eff);
-            float allySP = allies.Aggregate(allyStancePoints, (sp, actor) => sp + actor.stats.eff >= 6 ? sp : sp + actor.stats.eff);
+            float enemySP = enemies.Aggregate(enemyStancePoints, (sp, actor) => sp + actor.GetEff(this) >= 6 ? sp : sp + actor.GetEff(this));
+            float allySP = allies.Aggregate(allyStancePoints, (sp, actor) => sp + actor.GetEff(this) >= 6 ? sp : sp + actor.GetEff(this));
             // Skill point blackjack
             return new GameState(allies, enemies, currentActor, currentStance, allySP, enemySP, random);
         }
@@ -474,7 +545,7 @@ namespace BattleLogic
             float randomnumber;
             gs = gs.GetRandom(0.90f, 1.10f, out randomnumber);
             //Debug.LogError(randomnumber);
-            float dmg = Mathf.Round(power * (attacker.stats.atk * StageToMulti(attacker.Matk(gs))/(target.stats.def * StageToMulti(target.Mdef(gs)))) * randomnumber);
+            float dmg = Mathf.Round(power * (attacker.GetAtk(gs)/target.GetDef(gs)) * randomnumber);
             
 
             // Stancy stuff
@@ -554,5 +625,7 @@ namespace BattleLogic
         public int GetAttack(GameState gs, int targetID);
         public int GetDefense(GameState gs, int targetID);
         public int GetSpeed(GameState gs, int targetID);
+        public int GetEfficiency(GameState gs, int targetID);
     }
 }
+//wwwwwwwwwwwwwsaaaaa

@@ -4,7 +4,6 @@ using System.Collections.Immutable;
 using UnityEngine;
 using BattleLogic;
 using System.Linq;
-using static Unity.IO.LowLevel.Unsafe.AsyncReadManagerMetrics;
 
 public class IamTest : MonoBehaviour
 {
@@ -20,8 +19,8 @@ public class IamTest : MonoBehaviour
     // Start is called before the first frame update
     void TestCaseNoGameLoop()
     {
-        Actor sample = new Actor("sample", new CharStats(100, 15, 15, 1, 10), 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
-        Actor sample2 = new Actor("sample2", new CharStats(100, 15, 15, 1, 10), 2, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
+        Actor sample = new Actor("sample", new CharStats(100, 15, 15, 1, 10, 0, 0, 0, 0,0,0,0,0,0,0), 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
+        Actor sample2 = new Actor("sample2", new CharStats(100, 15, 15, 1, 10,0,0,0,0,0,0,0,0,0,0), 2, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
         ImmutableList<Actor> allies = ImmutableList.Create<Actor>();
         allies = allies.Add(sample);
         ImmutableList<Actor> enemies = ImmutableList.Create<Actor>();

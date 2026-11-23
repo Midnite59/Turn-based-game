@@ -1653,10 +1653,20 @@ MonoBehaviour:
       name: 
       stats:
         Maxhp: 0
+        tMaxhp: 0
+        fMaxhp: 0
         atk: 0
+        tatk: 0
+        fatk: 0
         def: 0
+        tdef: 0
+        fdef: 0
         eff: 0
+        teff: 0
+        feff: 0
         spd: 0
+        tspd: 0
+        fspd: 0
       id: 0
       hp: 0
       stance: 0

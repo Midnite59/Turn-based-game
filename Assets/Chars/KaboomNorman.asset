@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: Kaboom Norman
   stats:
     Maxhp: 100
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 8.5
+    tatk: 0
+    fatk: 0
     def: 7
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 80
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: 7f8f43fa7ace6214ab10e81781d93267, type: 2}
   - {fileID: 11400000, guid: df88f53f40b87b74091a0ab8733bcffe, type: 2}

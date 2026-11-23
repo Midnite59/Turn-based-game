@@ -15,10 +15,20 @@ MonoBehaviour:
   charname: Moral Support Norman
   stats:
     Maxhp: 90
+    tMaxhp: 0
+    fMaxhp: 0
     atk: 8
+    tatk: 0
+    fatk: 0
     def: 8
+    tdef: 0
+    fdef: 0
     eff: 1
+    teff: 0
+    feff: 0
     spd: 80
+    tspd: 0
+    fspd: 0
   skills:
   - {fileID: 11400000, guid: c4d4a4930f22106469de3d552e6d72b6, type: 2}
   - {fileID: 11400000, guid: 1f2e59cdc87fd3c43a01eb03688108ae, type: 2}

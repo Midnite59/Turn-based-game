@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36669c4f07fb8ad408e99b6218fed20c, type: 3}
+  m_Name: EnergyDrink
+  m_EditorClassIdentifier: Assembly-CSharp::BattleItem
+  activeAbility:
+    m_PersistentCalls:
+      m_Calls: []
+  constantPassive:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 6cca1e89aad996d4095a4f7ad717f0ee, type: 2}
+        m_TargetAssemblyTypeName: BattleItems, Assembly-CSharp
+        m_MethodName: ApplyActorStatus
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  constantPassiveExit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 6cca1e89aad996d4095a4f7ad717f0ee, type: 2}
+        m_TargetAssemblyTypeName: BattleItems, Assembly-CSharp
+        m_MethodName: RemoveActorStatus
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  turnstartPassive:
+    m_PersistentCalls:
+      m_Calls: []

@@ -12,6 +12,8 @@ public class BuffEffect : ScriptableObject, IBuffEffect
     int defenseoffset = 0;
     [SerializeField]
     int speedoffset = 0;
+    [SerializeField]
+    int efficiencyoffset = 0;
     public virtual int GetAttack(GameState gs, int targetID)
     {
         return attackoffset;
@@ -25,5 +27,10 @@ public class BuffEffect : ScriptableObject, IBuffEffect
     public virtual int GetSpeed(GameState gs, int targetID)
     {
         return speedoffset;
+    }
+
+    public virtual int GetEfficiency(GameState gs, int targetID)
+    {
+        return efficiencyoffset;
     }
 }

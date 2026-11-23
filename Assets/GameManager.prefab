@@ -269,6 +269,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   transitionSeconds: 0.67
+  _currentEncounter: {fileID: 0}
   hiddenCam: {fileID: 7975245142892444314}
   data:
     currentRun:
@@ -290,9 +291,10 @@ MonoBehaviour:
   allies:
   - {fileID: 11400000, guid: 9dc9a4338cd437d4bbb2a058c841950b, type: 2}
   - {fileID: 11400000, guid: 4bde5c25d2499c94ca73947ba80e5af0, type: 2}
-  - {fileID: 11400000, guid: 5853f1d03274fbb4fb3499355f77cc6c, type: 2}
+  - {fileID: 11400000, guid: 4eb09dce7e3840f4f98eb9f6bd57c945, type: 2}
   - {fileID: 11400000, guid: 21c9a60e9d3273c48b579a9cbb786295, type: 2}
   allyhealths: []
+  eqItems: []
 --- !u!114 &8696840866156292414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,10 +317,20 @@ MonoBehaviour:
       name: 
       stats:
         Maxhp: 0
+        tMaxhp: 0
+        fMaxhp: 0
         atk: 0
+        tatk: 0
+        fatk: 0
         def: 0
+        tdef: 0
+        fdef: 0
         eff: 0
+        teff: 0
+        feff: 0
         spd: 0
+        tspd: 0
+        fspd: 0
       id: 0
       hp: 0
       stance: 0
@@ -331,6 +343,7 @@ MonoBehaviour:
       inextp: 21
       SeedArray: 000000008dc1d86bbdf9c138d646385b419c0217cd70701c2a30735835ee2d589cae1762a345ac3a846f2e1e8938422b7bef30334be9a372656067062eb9fb5a0df21d291752557f7469ae5a88c6fd2dea4fc01a5d529e5e36487015a24847087f51d40cfa971b64e1db0e0ca627cd57e32235030eb07d24061780592703854a97b9dd4bd6bab7007965b201c5ca2811355aa801dc2a634516807d23b14c1d1f6ce2cd49524d44156addf54dbe106e378245502348c2f92d4672384d81c7c209f93115583cbd1552bd62ab59e9872e6292a94d068a4f6a2485fdb60d9879bc61
   battleResult: 0
+  itemResolverID: 0
 --- !u!114 &8753719683184857470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -348,6 +361,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1dbdc770316393e4a881e94e45a803ac, type: 2}
   - {fileID: 11400000, guid: c74735cac21e6e745a79a26a9da1fdfa, type: 2}
   - {fileID: 11400000, guid: 1dbdc770316393e4a881e94e45a803ac, type: 2}
+  eqItems: []
 --- !u!1 &6823566213755360242
 GameObject:
   m_ObjectHideFlags: 0
