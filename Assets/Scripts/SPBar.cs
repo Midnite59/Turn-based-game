@@ -10,6 +10,7 @@ public class SPBar : MonoBehaviour
     public List<SPIcon> sPIcons;
     public float currentSP;
     float glowSP;
+    public Material defaultMat;
 
     [Range(0f, 1f)]
     public float lerpT;
@@ -26,6 +27,7 @@ public class SPBar : MonoBehaviour
         {
             SPIcon pf = Instantiate(iconPF, transform);
             sPIcons.Add(pf);
+            pf.gImg.material = new Material(defaultMat);
             pf.maxSP = i+1;
             pf.minSP = i;
         }

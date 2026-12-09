@@ -16,6 +16,8 @@ public class SPIcon : MonoBehaviour
     public AnimationCurve acurve;
 
     private float timer;
+    public float constant;
+    public string names;
 
     float SPdiff { get {  return maxSP - minSP; } }
     public Image img;
@@ -26,6 +28,8 @@ public class SPIcon : MonoBehaviour
         gImg.transform.localScale = Vector3.one * glowValue;
         float value = Mathf.Clamp01(((currentSP-glowSP) - minSP) / SPdiff);
         img.transform.localScale = Vector3.one * value;
+        Debug.Log(value);
+        gImg.material.SetFloat(names, constant/value);
     }
     public void Update()
     {

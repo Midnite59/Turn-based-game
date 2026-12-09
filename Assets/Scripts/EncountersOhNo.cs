@@ -12,5 +12,6 @@ public class EncountersOhNo : DungeonBlockAnchorObject
     public void Init(EncounterTable.Entry entry)
     {
         enemies = entry.enemies;
+        eqItems = entry.eqItems;
     }
 }

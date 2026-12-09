@@ -15,16 +15,25 @@ MonoBehaviour:
   entries:
   - enemies:
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
+    eqItems:
+    - items: []
     weight: 1
     weightPerSegment: 0
   - enemies:
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
+    eqItems:
+    - items: []
+    - items: []
     weight: 2
     weightPerSegment: 0
   - enemies:
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
     - {fileID: 11400000, guid: ac74156f674033c41a8bfc8bb76b97bc, type: 2}
+    eqItems:
+    - items: []
+    - items: []
+    - items: []
     weight: 3
     weightPerSegment: 0

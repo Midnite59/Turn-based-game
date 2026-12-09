@@ -1255,6 +1255,7 @@ MonoBehaviour:
   iconPF: {fileID: -8103026554137926534, guid: 9d5d758c78b1d8d4dac8d02034b2c133, type: 3}
   sPIcons: []
   currentSP: 0
+  defaultMat: {fileID: 2100000, guid: 1d44ae4bd300a5c44baac16bde4b9f1e, type: 2}
   lerpT: 0.121
 --- !u!114 &7956080595068485738
 MonoBehaviour:

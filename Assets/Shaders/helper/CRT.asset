@@ -41,7 +41,7 @@ CustomRenderTexture:
   m_InitSource: 0
   m_InitMaterial: {fileID: 0}
   m_InitColor: {r: 1, g: 1, b: 1, a: 1}
-  m_InitTexture: {fileID: 2800000, guid: 067ac78ea58bbdd4b8156a2ddc5a45da, type: 3}
+  m_InitTexture: {fileID: 2800000, guid: a1cacf51b1d0c4e4bac0932652868ff3, type: 3}
   m_UpdateMode: 1
   m_InitializationMode: 0
   m_UpdateZoneSpace: 1

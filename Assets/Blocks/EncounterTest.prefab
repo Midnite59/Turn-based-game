@@ -72,6 +72,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemies:
   - {fileID: 11400000, guid: c74735cac21e6e745a79a26a9da1fdfa, type: 2}
+  eqItems:
+  - items: []
 --- !u!114 &4388660715684289
 MonoBehaviour:
   m_ObjectHideFlags: 0

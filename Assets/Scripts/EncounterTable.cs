@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static TeamSetup;
 
 [CreateAssetMenu(fileName = "EncounterTable", menuName = "Dungeon Generation/EncounterTable")]
 public class EncounterTable : ScriptableObject
@@ -12,6 +13,7 @@ public class EncounterTable : ScriptableObject
     public class Entry 
     {
         public List<CharAttr> enemies;
+        public List<Inventory> eqItems;
         public float weight;
         public float weightPerSegment;
 
