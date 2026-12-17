@@ -19,8 +19,8 @@ public class IamTest : MonoBehaviour
     // Start is called before the first frame update
     void TestCaseNoGameLoop()
     {
-        Actor sample = new Actor("sample", new CharStats(100, 15, 15, 1, 10, 0, 0, 0, 0,0,0,0,0,0,0), 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
-        Actor sample2 = new Actor("sample2", new CharStats(100, 15, 15, 1, 10,0,0,0,0,0,0,0,0,0,0), 2, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
+        Actor sample = new Actor("sample", new CharStats(100, 15, 15, 1, 10, 0, 0, 0, 0,0,0,0,0,0,0), 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[1]);
+        Actor sample2 = new Actor("sample2", new CharStats(100, 15, 15, 1, 10,0,0,0,0,0,0,0,0,0,0), 2, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[1]);
         ImmutableList<Actor> allies = ImmutableList.Create<Actor>();
         allies = allies.Add(sample);
         ImmutableList<Actor> enemies = ImmutableList.Create<Actor>();
@@ -42,10 +42,10 @@ public class IamTest : MonoBehaviour
     }
     void TestCase2()
     {
-        Actor sample = new Actor(Norman.charname, Norman.stats, 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
-        Actor sample2 = new Actor(NormanButSlow.charname, NormanButSlow.stats, 2, 40, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
-        Actor sample3 = new Actor(NormanButEvenSlower.charname, NormanButEvenSlower.stats, 3, 50, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
-        Actor MarlanActor = new Actor(Marlan.charname, Marlan.stats, 4, 130, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty);
+        Actor sample = new Actor(Norman.charname, Norman.stats, 1, 100, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[1]);
+        Actor sample2 = new Actor(NormanButSlow.charname, NormanButSlow.stats, 2, 40, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[2]);
+        Actor sample3 = new Actor(NormanButEvenSlower.charname, NormanButEvenSlower.stats, 3, 50, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[3]);
+        Actor MarlanActor = new Actor(Marlan.charname, Marlan.stats, 4, 130, Stance.None, new ActorStatus(), ImmutableList<Buff>.Empty, Team.eqItems[4]);
         ImmutableList<Actor> allies = ImmutableList.Create<Actor>();
         allies = allies.Add(sample);
         allies = allies.Add(MarlanActor);
@@ -65,7 +65,7 @@ public class IamTest : MonoBehaviour
 
     public void Case3()
     {
-        gameloop.CreateBattle(Team.allies, Encounter.enemies, Team.allyhealths);
+        gameloop.CreateBattle(Team.allies, Encounter.enemies, Team.allyhealths, Team.eqItems, Encounter.eqItems);
     }
 
 

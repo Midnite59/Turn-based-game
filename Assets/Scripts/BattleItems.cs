@@ -39,7 +39,15 @@ public class BattleItems : ScriptableObject
     }
     [SerializeField]
     private List<Entry> setupitems;
-
+    /*
+    public void SelfBuff(Buff buff)
+    {
+        GameState gs = GameLoop.instance.gs;
+        gs = gs.WithActor(gs.GetActor(GameLoop.instance.itemResolverID).WithBuff(new Buff(buff.duration, buff.effect, buff.uid)));
+        GameLoop.instance.gs = gs;
+        //notify change?
+    }
+    */
     public void ApplyActorStatus(int flags) 
     {
         GameState gs = GameLoop.instance.gs;

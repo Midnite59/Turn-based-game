@@ -240,7 +240,7 @@ public class DungeonGenerator : MonoBehaviour
             foreach (DungeonBlockAnchor anchor in block.points) 
             {
                 anchor.anchorObject = Instantiate(encounterPrefab, anchor.transform, false);
-                (anchor.anchorObject as EncountersOhNo).Init(encounters.GetNextEncounter(random, out random, this), );
+                (anchor.anchorObject as EncountersOhNo).Init(encounters.GetNextEncounter(random, out random, this));
                 yield return null;
             }
         }

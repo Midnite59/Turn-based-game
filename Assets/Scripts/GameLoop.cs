@@ -1,10 +1,11 @@
-﻿using System;
+﻿using BattleLogic;
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using BattleLogic;
-using System.Linq;
 using System.Collections.Immutable;
+using System.Linq;
+using UnityEngine;
+using static TeamSetup;
 
 public class GameLoop : MonoBehaviour
 {
@@ -113,7 +114,7 @@ public class GameLoop : MonoBehaviour
         return true;
     }
 
-    public void CreateBattle(List<CharAttr> allylist, List<CharAttr> enemylist, List<float> allyhealths)
+    public void CreateBattle(List<CharAttr> allylist, List<CharAttr> enemylist, List<float> allyhealths, List<Inventory> eqItems, List<Inventory> enemyItems)
     {
         attrList = new Dictionary<int, CharAttr>();
         var allyStancePoints = 0;
@@ -122,15 +123,18 @@ public class GameLoop : MonoBehaviour
         List<Actor> allyActorList = new List<Actor>();
         List<Actor> enemyActorList = new List<Actor>();
 
+
+
         for (int i = 0; i < allylist.Count(); i++) 
         {
             attrList[id] = allylist[i];
-            allyActorList.Add(new Actor(allylist[i].charname, new CharStats(allylist[i].stats), id++, allyhealths[i] * allylist[i].stats.Maxhp, allylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
+            //print(id);
+            allyActorList.Add(new Actor(allylist[i].charname, new CharStats(allylist[i].stats), id++, allyhealths[i] * allylist[i].stats.Maxhp, allylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty, eqItems[i]));
         }
         for (int i = 0; i < enemylist.Count(); i++)
         {
             attrList[id] = enemylist[i]; 
-            enemyActorList.Add(new Actor(enemylist[i].charname, new CharStats(enemylist[i].stats), id++, enemylist[i].stats.Maxhp, enemylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty));
+            enemyActorList.Add(new Actor(enemylist[i].charname, new CharStats(enemylist[i].stats), id++, enemylist[i].stats.Maxhp, enemylist[i].characterArt, new ActorStatus(), ImmutableList<Buff>.Empty, enemyItems[i]));
         }
        
 
@@ -144,10 +148,11 @@ public class GameLoop : MonoBehaviour
     public void StartBattle()
     {
         startBattleStart.Invoke(); //DISTURBING THE PEACE!!!
+        //TOD fix it up
         foreach (int id in gs.allies.Select(a => a.id).ToList()) 
         {
             itemResolverID = id;
-            foreach (var item in GameManager.instance.team.eqItems[id-1].items) 
+            foreach (var item in gs.allies[id - 1].items.items) 
             {
                 item.constantPassive.Invoke();
                 //Debug.Log(item.name);
@@ -156,9 +161,10 @@ public class GameLoop : MonoBehaviour
         foreach (int id in gs.enemies.Select(a => a.id).ToList())
         {
             itemResolverID = id;
-            foreach (var item in GameManager.instance.currentEncounter.eqItems[id - 1 - gs.allies.Count].items)
+            foreach (var item in gs.allies[id - 1 - gs.allies.Count].items.items)
             {
                 item.constantPassive.Invoke();
+                //Debug.Log(item.name);
             }
         }
         SetTurnOrder();
@@ -286,7 +292,7 @@ public class GameLoop : MonoBehaviour
             GameState animgs = gs;
             //BattleManager.batman.UpdateGs(gs);
             //Debug.LogError(BattleManager.batman.gs.currentActor.id);
-            gs = skill. Execute(gs, currentactor, targets, out flags);
+            gs = skill.Execute(gs, currentactor, targets, out flags);
             BattleManager.batman.selectedSkill = null;
             if ((flags & BattleFlags.CharDowned) == BattleFlags.CharDowned)
             {

@@ -2,9 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using UnityEngine;
 using System.Linq;
+using UnityEngine;
 using static BattleLogic.ActorStatus;
+using static TeamSetup;
 
 namespace BattleLogic
 {
@@ -177,6 +178,7 @@ namespace BattleLogic
         public float hp;
         public Stance stance;
         public ActorStatus status;
+        public Inventory items;
         // M means modified
         public int Matk(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetAttack(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
         public int Mdef(GameState gs) {/*?*/ return buffs.Aggregate(0, (total, next) => total += next.effect.GetDefense(gs, id), (total) => Mathf.Clamp(total, -2, 2)); }
@@ -186,7 +188,7 @@ namespace BattleLogic
 
         public ImmutableList<Buff> buffs;
         public List<Buff> visibleBuffs;
-        public Actor(string name, CharStats stats, int id, float hp, Stance stance, ActorStatus status, ImmutableList<Buff> buffs)
+        public Actor(string name, CharStats stats, int id, float hp, Stance stance, ActorStatus status, ImmutableList<Buff> buffs, Inventory items)
         {
             this.name = name;
             this.stats = stats;
@@ -196,6 +198,7 @@ namespace BattleLogic
             this.status = status;
             this.buffs = buffs;
             this.visibleBuffs = buffs.ToList();
+            this.items = items;
         }
         public float GetAtk(GameState gs) 
         {
@@ -228,7 +231,7 @@ namespace BattleLogic
                 newStatus = newStatus.AddStatus(Flags.Dead);
             }
             Debug.LogWarning(name + " took " + damage + " damage. HP left: " + newHP + ".");
-            return new Actor(name, stats, id, newHP, stance, newStatus, buffs);  
+            return new Actor(name, stats, id, newHP, stance, newStatus, buffs, items);  
         }
         public Actor HealDmg(float damage)
         {
@@ -239,35 +242,35 @@ namespace BattleLogic
             {
                 Debug.Log(name + " es eliveeeeee!!");
                 GameLoop.instance.EventStack(new BattleEvent(BattleEvent.Type.Res, id));
-                return new Actor(name, stats, id, newHP, stance, status.RemoveStatus(Flags.Dead), buffs);
+                return new Actor(name, stats, id, newHP, stance, status.RemoveStatus(Flags.Dead), buffs, items);
             }
-            return new Actor(name, stats, id, newHP, stance, status, buffs);
+            return new Actor(name, stats, id, newHP, stance, status, buffs, items);
         }
 
         public Actor WithStats(CharStats stats)
         {
-            return new Actor(name, stats, id, hp, stance, status, buffs);
+            return new Actor(name, stats, id, hp, stance, status, buffs, items);
         }
 
         public Actor WithStatus(ActorStatus status) 
         {
-            return new Actor(name, stats, id, hp, stance, status, buffs);
+            return new Actor(name, stats, id, hp, stance, status, buffs, items);
         }
         public Actor WithBuff(Buff buff)
         {
             if (buffs.Any(b => b.buffID == buff.buffID))
             {
-                return new Actor(name, stats, id, hp, stance, status, buffs.Select(b => b.buffID == buff.buffID ? new Buff(buff.duration, b.effect, b.uid):b).ToImmutableList());
+                return new Actor(name, stats, id, hp, stance, status, buffs.Select(b => b.buffID == buff.buffID ? new Buff(buff.duration, b.effect, b.uid):b).ToImmutableList(), items);
             }
             else
             {
-                return new Actor(name, stats, id, hp, stance, status, buffs.Add(buff));
+                return new Actor(name, stats, id, hp, stance, status, buffs.Add(buff), items);
             }
         }
 
         public Actor TickBuffs()
         {
-            return new Actor(name, stats, id, hp, stance, status, buffs.Select(b => b.TickDown()).Where(b => b.duration > 0).ToImmutableList());
+            return new Actor(name, stats, id, hp, stance, status, buffs.Select(b => b.TickDown()).Where(b => b.duration > 0).ToImmutableList(), items);
         }
 
         /*
@@ -475,6 +478,21 @@ namespace BattleLogic
             }
             
             return new GameState(allies, enemies, currentActor, currentStance, allySP, enemySP, random);
+        }
+
+        public GameState UseItem(int itemSlot, Actor user)
+        {
+            Inventory items = user.items;
+            if (items.items.Count > itemSlot) 
+            {
+                GameLoop.instance.itemResolverID = user.id;
+                items.items[itemSlot].constantPassiveExit.Invoke();
+                items.items[itemSlot].activeAbility.Invoke();
+                items.items.RemoveAt(itemSlot);
+                GameLoop.instance.itemResolverID = -1;
+                return WithActor(new Actor(user.name, user.stats, user.id, user.hp, user.stance, user.status, user.buffs, items));
+            }
+            throw new NotImplementedException("Bro i dont got that many items");
         }
 
         public GameState Kamakaze() 

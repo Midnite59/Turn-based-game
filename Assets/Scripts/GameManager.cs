@@ -147,7 +147,7 @@ public class GameManager : MonoBehaviour
         transRTImage.material.SetFloat("_ColorProgress", 1);
         if (!bEnd)
         {
-            gameloop.CreateBattle(team.allies, encounter.enemies, team.allyhealths);
+            gameloop.CreateBattle(team.allies, encounter.enemies, team.allyhealths, team.eqItems, encounter.eqItems);
             gameloop.battleOverWin += () => { EndBattle(encounter); };
             encounter.gameObject.SetActive(false);
         }
